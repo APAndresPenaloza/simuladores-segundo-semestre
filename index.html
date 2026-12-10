@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simuladores de seguimientos · Segundo semestre</title>
+  <meta name="description" content="Simulacros de los tres seguimientos de las materias de segundo semestre, en tres niveles de dificultad y con calificación automática.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 18 12 30 12 42a20 20 0 0 0 40 0C52 30 42 18 32 4z' fill='%230b5394'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="envoltura marca">
+      <svg class="gota" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C22 18 12 30 12 42a20 20 0 0 0 40 0C52 30 42 18 32 4z"/></svg>
+      <div>
+        <h1>Simuladores de seguimientos · Segundo semestre</h1>
+        <p>Seis materias, tres seguimientos cada una, tres niveles de dificultad y calificación automática</p>
+      </div>
+    </div>
+  </header>
+
+  <div id="barra" class="barra" hidden>
+    <div class="envoltura barra-in">
+      <span id="barra-info" class="barra-info"></span>
+      <nav id="indice" class="indice" aria-label="Secciones"></nav>
+      <span class="prog" title="Preguntas respondidas"><span class="prog-bar"><i id="barra-prog-bar"></i></span><span id="barra-prog">0/0</span></span>
+      <span id="reloj" class="reloj">00:00</span>
+      <button id="btn-formulario" class="btn sec mini" data-acc="formulario" type="button">Formulario</button>
+      <button class="btn sec mini" data-acc="salir" type="button" title="Guardar y volver al inicio">Salir</button>
+      <button id="btn-entregar" class="btn mini" data-acc="entregar" type="button">Entregar</button>
+    </div>
+  </div>
+
+  <main class="envoltura">
+    <section id="inicio">
+      <div id="en-curso" class="en-curso" hidden></div>
+      <div class="tarjeta">
+        <h2>1. Materia</h2>
+        <div id="materias" class="rejilla-3"></div>
+      </div>
+      <div class="tarjeta">
+        <h2>2. Seguimiento</h2>
+        <div id="seguimientos" class="rejilla-3"></div>
+      </div>
+      <div class="tarjeta">
+        <h2>3. Nivel</h2>
+        <div id="niveles" class="rejilla-3"></div>
+      </div>
+      <div class="tarjeta fila-opc">
+        <div>
+          <h2>4. Modo</h2>
+          <label class="radio"><input type="radio" name="modo" value="examen" checked> <span><b>Examen</b>: cronometrado; se califica todo al entregar.</span></label>
+          <label class="radio"><input type="radio" name="modo" value="practica"> <span><b>Práctica</b>: compruebas cada pregunta y ves la explicación al momento; al comprobar, esa respuesta queda fija.</span></label>
+        </div>
+        <div>
+          <h2>5. Tiempo</h2>
+          <select id="tiempo" aria-label="Tiempo">
+            <option value="60">60 minutos</option>
+            <option value="90" selected>90 minutos</option>
+            <option value="120">120 minutos</option>
+            <option value="45">45 minutos (presión extra)</option>
+            <option value="0">Sin límite</option>
+          </select>
+        </div>
+        <div>
+          <h2>6. Semilla</h2>
+          <div class="semilla"><input id="semilla" type="number" min="1" step="1" inputmode="numeric" aria-label="Semilla"><button class="btn sec" data-acc="azar" type="button" title="Otra semilla al azar">Al azar</button></div>
+          <p class="ayuda">Cada semilla arma un examen distinto. Con la misma semilla repites el mismo.</p>
+        </div>
+      </div>
+      <div class="comenzar"><button class="btn grande" data-acc="comenzar" type="button">Comenzar</button></div>
+
+      <div class="tarjeta">
+        <h2>Cómo se califica</h2>
+        <ul class="lista">
+          <li>Cada seguimiento evalúa sus dos unidades (1 y 2, 3 y 4, 5 y 6); el tercero incluye además un caso del cierre aplicado (ABP). Todo suma 100 puntos y la nota de 0 a 5 es el puntaje ÷ 20.</li>
+          <li>Respuestas numéricas: margen de ±2 % salvo que la pregunta diga otro. Puedes escribir 0,25 o 0.25, 12.500 o 12500, y 1,5e-4 para notación científica.</li>
+          <li>Selección múltiple con varias respuestas: cada opción mal marcada descuenta. En emparejar y ordenar, cada fila vale su parte.</li>
+          <li>Respuestas abiertas: rúbrica por criterios. El simulador propone las casillas según las ideas que detecta y tú las ajustas con la respuesta modelo. Si pasas el límite de palabras, el puntaje se reduce a la mitad.</li>
+          <li>Tus respuestas en curso y tu historial se guardan solo en este navegador.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h2>Historial</h2>
+        <div id="historial"></div>
+      </div>
+    </section>
+
+    <section id="examen" hidden>
+      <div id="resumen" class="resumen" hidden></div>
+      <div id="contenido"></div>
+      <div class="fin-examen"><button class="btn grande" data-acc="entregar" type="button">Entregar y calificar</button></div>
+    </section>
+  </main>
+
+  <aside id="formulario" class="formulario" hidden aria-label="Formulario">
+    <div class="form-cab"><b>Formulario</b><button class="btn sec mini" data-acc="cerrar-form" type="button">Cerrar</button></div>
+    <ul id="formulario-lista"></ul>
+  </aside>
+
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-caja">
+      <p id="modal-texto"></p>
+      <div class="modal-acc"><button id="modal-cancel" class="btn sec" type="button">Seguir respondiendo</button><button id="modal-ok" class="btn" type="button">Aceptar</button></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <footer class="pie envoltura">Simulador de práctica. Las preguntas se basan en los contenidos de cada unidad; no reemplaza los exámenes oficiales.</footer>
+
+  <script src="js/motor.js"></script>
+  <script src="js/bancos/bioetica.js"></script>
+  <script src="js/bancos/expresion.js"></script>
+  <script src="js/bancos/calculo.js"></script>
+  <script src="js/bancos/quimica.js"></script>
+  <script src="js/bancos/topografia.js"></script>
+  <script src="js/bancos/hidrobiologia.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
