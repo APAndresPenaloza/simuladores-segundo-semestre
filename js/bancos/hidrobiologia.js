@@ -215,7 +215,7 @@
   ];
 
   SIM.registrar({
-    id: 'hidrobiologia', nombre: 'Hidrobiología', codigo: '41090212', corto: 'Hidrobiología',
+    id: 'hidrobiologia', nombre: 'Hidrobiología', codigo: '41090212', simulador: 'https://apandrespenaloza.github.io/simulador_hidrobiolog-a_ing_agua/', corto: 'Hidrobiología',
     unidades: [
       { titulo: 'Introducción a la Hidrobiología y el Medio Acuático', desc: 'Propiedades del agua como hábitat; ambientes lóticos, lénticos y marinos.' },
       { titulo: 'Productividad Primaria y Fitoplancton', desc: 'Fotosíntesis acuática, grupos algales y cálculo de biomasa.' },

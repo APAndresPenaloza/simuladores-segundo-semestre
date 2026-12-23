@@ -24,7 +24,7 @@
   const limpiar = (it) => { it.q = menos(it.q); it.e = menos(it.e); if (it.o) it.o = it.o.map(menos); return it; };
 
   SIM.registrar({
-    id: 'calculo', nombre: 'Cálculo Diferencial Aplicado', codigo: '41090209', corto: 'Cálculo',
+    id: 'calculo', nombre: 'Cálculo Diferencial Aplicado', codigo: '41090209', simulador: 'https://apandrespenaloza.github.io/simulador_calculo_diferencial_ing_agua/', corto: 'Cálculo',
     unidades: [
       { titulo: 'Números Reales y Desigualdades', desc: 'Intervalos, inecuaciones y valor absoluto; rangos de variables físicas del agua.' },
       { titulo: 'Funciones y Modelos Matemáticos', desc: 'Funciones lineales, cuadráticas, exponenciales y logarítmicas; volúmenes y caudales.' },

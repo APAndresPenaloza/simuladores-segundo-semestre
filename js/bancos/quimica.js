@@ -307,7 +307,7 @@
   ];
 
   SIM.registrar({
-    id: 'quimica', nombre: 'Química General Aplicada', codigo: '41090210', corto: 'Química',
+    id: 'quimica', nombre: 'Química General Aplicada', codigo: '41090210', simulador: 'https://apandrespenaloza.github.io/simulador_quimica_ing_agua/', corto: 'Química',
     unidades: [
       { titulo: 'Materia, Energía y Estructura Atómica', desc: 'Propiedades de la materia, modelos atómicos, tabla periódica y composición del agua.' },
       { titulo: 'Enlace Químico y Fuerzas Intermoleculares', desc: 'Enlaces iónicos y covalentes, puentes de hidrógeno y propiedades anómalas del agua.' },

@@ -29,6 +29,17 @@ Cada seguimiento evalúa dos unidades: el 1, las unidades 1 y 2; el 2, las unida
 
 Las preguntas se escribieron a partir de los contenidos del programa de cada materia. No son las preguntas de los profesores: el examen real puede plantear otras.
 
+## Simuladores de práctica
+
+Cuatro materias tienen además un laboratorio interactivo con escenas, procedimiento y retos de cálculo. Sus seguimientos usan las mismas unidades que estos exámenes, y desde cada uno se puede volver aquí.
+
+- [Cálculo Diferencial Aplicado](https://apandrespenaloza.github.io/simulador_calculo_diferencial_ing_agua/)
+- [Química General Aplicada](https://apandrespenaloza.github.io/simulador_quimica_ing_agua/)
+- [Topografía y Geomática](https://apandrespenaloza.github.io/simulador_topografia_geomatica_ing_agua/)
+- [Hidrobiología](https://apandrespenaloza.github.io/simulador_hidrobiolog-a_ing_agua/)
+
+Un enlace puede abrir el inicio con la materia y el seguimiento ya escogidos: `?materia=quimica&seg=2`.
+
 ## Archivos
 
 - `index.html`, `css/estilos.css` y `js/app.js`: la página.

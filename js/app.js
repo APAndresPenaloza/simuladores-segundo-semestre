@@ -56,6 +56,8 @@
     $('#seguimientos').innerHTML = [1, 2, 3].map((s) => `<label class="card-op"><input type="radio" name="seg" value="${s}" ${s === segSel ? 'checked' : ''}>
       <span class="co-cab"><b>Seguimiento ${s}</b><small>Unidades ${2 * s - 1} y ${2 * s}${s === 3 && m.abp ? ' + cierre ABP' : ''}</small></span>
       <span class="co-desc">${esc(m.unidades[2 * s - 2].titulo)}<br>${esc(m.unidades[2 * s - 1].titulo)}</span></label>`).join('');
+    const e = $('#enlace-sim'); e.hidden = !m.simulador;
+    if (m.simulador) e.innerHTML = `Para practicar los cálculos de cada unidad con escenas y retos, abre el <a href="${m.simulador}" target="_blank" rel="noopener">simulador de ${esc((m.corto || m.nombre).toLowerCase())} ↗</a>. Sus seguimientos tienen las mismas unidades que estos exámenes.`;
   }
 
   function pintarHistorial() {
@@ -312,7 +314,7 @@
     $('#resumen').innerHTML = `<div class="res-cab"><div class="res-total"><span class="res-pts">${X.fmt(res.total, 1)}</span><span class="res-de">/ 100</span></div>
         <div class="res-nota ${nota >= 3 ? 'apr' : 'rep'}"><b>Nota ${X.fmt(nota, 1)}</b> / 5,0<small>${nota >= 3 ? 'Aprobado' : 'No aprobado'} · ${usado} min · ${esc(EX.nombreMateria)} · seguimiento ${EX.seg} · ${NIVELES[S.nivel].titulo}</small></div></div>
       <div class="res-barras">${res.secciones.map((d) => `<a class="res-fila" href="#${d.id}"><span class="res-n">${esc(d.titulo)}</span><span class="res-bar"><i style="width:${(100 * d.pts) / d.max}%"></i></span><span class="res-v">${X.fmt(d.pts, 1)} / ${fmtPts(d.max)}</span></a>`).join('')}</div>
-      <p class="nota-rub">Debajo de cada pregunta está la corrección con su explicación. Las respuestas abiertas se califican con una rúbrica: revisa sus casillas y la nota se actualiza sola.</p>
+      <p class="nota-rub">Debajo de cada pregunta está la corrección con su explicación. Las respuestas abiertas se califican con una rúbrica: revisa sus casillas y la nota se actualiza sola.${materia(EX.materia).simulador ? ` Para repasar los cálculos, abre el <a href="${materia(EX.materia).simulador}" target="_blank" rel="noopener">simulador de ${esc((materia(EX.materia).corto || EX.nombreMateria).toLowerCase())} ↗</a>.` : ''}</p>
       <div class="res-acc"><button class="btn" type="button" data-acc="nuevo">Otro examen igual (nueva semilla)</button>${S.nivel < 3 ? `<button class="btn" type="button" data-acc="subir">Probar el nivel ×${S.nivel + 1}</button>` : ''}${S.seg < 3 ? `<button class="btn sec" type="button" data-acc="siguiente">Seguimiento ${S.seg + 1}</button>` : ''}<button class="btn sec" type="button" data-acc="repetir">Repetir esta semilla</button><button class="btn sec" type="button" data-acc="inicio">Cambiar materia</button><button class="btn sec" type="button" data-acc="imprimir">Imprimir o guardar PDF</button></div>`;
     $('#resumen').hidden = false;
   }
@@ -416,13 +418,12 @@
     eventos();
     const q = new URLSearchParams(location.search);
     if (q.get('autotest') !== null) { autoprueba(q); return; }
-    pintarInicio();
+    mostrar('inicio'); // pinta el inicio con las preferencias; lo que diga la dirección va después y manda
     if (q.get('materia') && materia(q.get('materia'))) { $(`input[name="materia"][value="${q.get('materia')}"]`).checked = true; pintarSeguimientos(Number(q.get('seg') || 1)); }
     if (q.get('nivel')) { const r = $(`input[name="nivel"][value="${Number(q.get('nivel'))}"]`); if (r) r.checked = true; }
     if (q.get('semilla')) $('#semilla').value = Number(q.get('semilla')) || semillaAzar();
     if (q.get('modo') === 'practica') $('input[name="modo"][value="practica"]').checked = true;
-    if (q.get('ver') === '1') { store.del(K_PROG); comenzar(Object.assign(leerInicio(), { sinPreguntar: true })); return; }
-    mostrar('inicio');
+    if (q.get('ver') === '1') { store.del(K_PROG); comenzar(Object.assign(leerInicio(), { sinPreguntar: true })); }
   }
   arrancar();
 })();

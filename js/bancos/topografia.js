@@ -295,7 +295,7 @@
   ];
 
   SIM.registrar({
-    id: 'topografia', nombre: 'Topografía y Geomática', codigo: '41090211', corto: 'Topografía',
+    id: 'topografia', nombre: 'Topografía y Geomática', codigo: '41090211', simulador: 'https://apandrespenaloza.github.io/simulador_topografia_geomatica_ing_agua/', corto: 'Topografía',
     unidades: [
       { titulo: 'Conceptos Fundamentales de Topografía y Escalas', desc: 'Unidades, errores y escalas; áreas y distancias sobre mapas de cuerpos de agua.' },
       { titulo: 'Planimetría y Medición de Ángulos y Distancias', desc: 'Cinta, brújula, teodolito y estación total; perímetros de lagunas y tramos de ríos.' },
