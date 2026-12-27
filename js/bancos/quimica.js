@@ -177,7 +177,7 @@
     { u: 4, d: 2, t: 'gen', tipo: 'num', g: (z) => {
       const m = z.paso(5, 60, 1), r = (m / M('CaCl2')) * M('CaCO3');
       return { t: 'num', q: `En el ablandamiento ocurre CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl. ¿Cuántos gramos de CaCO₃ precipitan a partir de ${m} g de CaCl₂ con exceso de carbonato de sodio?`, r, un: 'g',
-        e: `n(CaCl₂) = ${m} ÷ ${H.fmt(M('CaCl2'), 2)} = ${H.fmt(m / M('CaCl2'), 4)} mol = n(CaCO₃) (relación 1:1); m = × ${H.fmt(M('CaCO3'), 2)} = <b>${H.fmt(r, 2)} g</b>.` };
+        e: `n(CaCl₂) = ${m} ÷ ${H.fmt(M('CaCl2'), 2)} = ${H.fmt(m / M('CaCl2'), 4)} mol = n(CaCO₃) (relación 1:1); m = ${H.fmt(m / M('CaCl2'), 4)} × ${H.fmt(M('CaCO3'), 2)} = <b>${H.fmt(r, 2)} g</b>.` };
     } },
     { u: 4, d: 2, t: 'gen', tipo: 'num', g: (z) => {
       const m = z.paso(2, 40, 0.5), r = ((m / M('H2SO4')) * 2) * M('NaOH');
@@ -201,7 +201,7 @@
     { u: 4, d: 3, t: 'gen', tipo: 'num', g: (z) => {
       const mC = z.paso(10, 60, 2), mHCl = z.paso(10, 60, 2), nC = mC / M('CaCO3'), nA = mHCl / M('HCl'), nCO2 = Math.min(nC, nA / 2), r = nCO2 * M('CO2');
       return { t: 'num', q: `Se mezclan ${mC} g de CaCO₃ con ${mHCl} g de HCl: CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O. ¿Cuántos gramos de CO₂ se producen?`, r, un: 'g',
-        e: `n(CaCO₃) = ${H.fmt(nC, 4)} mol; n(HCl) = ${H.fmt(nA, 4)} mol (alcanza para ${H.fmt(nA / 2, 4)} mol de CaCO₃). Límite: ${nC < nA / 2 ? 'CaCO₃' : 'HCl'}. n(CO₂) = ${H.fmt(nCO2, 4)} mol → m = × ${H.fmt(M('CO2'), 2)} = <b>${H.fmt(r, 2)} g</b>.` };
+        e: `n(CaCO₃) = ${H.fmt(nC, 4)} mol; n(HCl) = ${H.fmt(nA, 4)} mol (alcanza para ${H.fmt(nA / 2, 4)} mol de CaCO₃). Límite: ${nC < nA / 2 ? 'CaCO₃' : 'HCl'}. n(CO₂) = ${H.fmt(nCO2, 4)} mol → m = ${H.fmt(nCO2, 4)} × ${H.fmt(M('CO2'), 2)} = <b>${H.fmt(r, 2)} g</b>.` };
     } },
     { u: 4, d: 3, t: 'gen', g: (z) => {
       const L = z.elegir([['CH₂O', { C: 1, H: 2, O: 1 }], ['CH₄', { C: 1, H: 4 }], ['C₂H₆O', { C: 2, H: 6, O: 1 }], ['Fe₂O₃', { Fe: 2, O: 3 }], ['NH₃', { N: 1, H: 3 }], ['C₃H₈', { C: 3, H: 8 }], ['Na₂SO₄', { Na: 2, S: 1, O: 4 }]]);

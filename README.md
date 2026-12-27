@@ -21,10 +21,14 @@ Cada seguimiento evalúa dos unidades: el 1, las unidades 1 y 2; el 2, las unida
 
 - **Niveles.** ×1 es parecido a un seguimiento normal; ×2 y ×3 suben la proporción de casos y de cálculos de varios pasos.
 - **Modos.** En *examen* la calificación aparece al entregar. En *práctica*, cada pregunta tiene un botón «Comprobar» que muestra la corrección y la explicación al momento.
+- **Una pregunta por pantalla.** El mapa de preguntas muestra cuáles están respondidas, a medias o marcadas para volver. También se pueden ver todas en una lista.
+- **Antes de entregar** hay una revisión con lo que falta y lo marcado.
+- **Resultado.** La nota de 0,0 a 5,0, el detalle por unidad y la corrección de cada pregunta. «Repetir las que no acerté» arma una práctica solo con esas; ese repaso no cuenta en el historial.
 - **Tipos de pregunta.** Selección única, verdadero o falso, selección múltiple, emparejar, clasificar, ordenar, respuesta numérica (acepta coma o punto decimal y notación científica, con tolerancia) y respuestas abiertas calificadas con una rúbrica que el estudiante revisa.
-- **Semilla.** Cada número de semilla arma un examen distinto; en Cálculo, Química y Topografía también cambian los datos numéricos. Repetir una semilla repite el mismo examen.
-- **Tiempo.** Por defecto 90 minutos, con entrega automática al terminarse (se puede cambiar o quitar).
+- **Número de examen.** Cada número arma un examen distinto; en Cálculo, Química y Topografía también cambian los datos numéricos. Con el mismo número se repite el mismo examen.
+- **Tiempo.** Por defecto, 90 minutos en modo examen, con entrega automática al terminarse, y sin límite en práctica. Se puede cambiar. El reloj se puede ocultar y avisa cuando quedan 15 y 5 minutos.
 - **Formulario.** Cálculo, Química, Topografía e Hidrobiología tienen un formulario de consulta en cada seguimiento.
+- **Tema claro u oscuro**, según el dispositivo.
 - El progreso y el historial de notas se guardan en el navegador.
 
 Las preguntas se escribieron a partir de los contenidos del programa de cada materia. No son las preguntas de los profesores: el examen real puede plantear otras.
@@ -42,9 +46,11 @@ Un enlace puede abrir el inicio con la materia y el seguimiento ya escogidos: `?
 
 ## Archivos
 
-- `index.html`, `css/estilos.css` y `js/app.js`: la página.
+- `index.html`, `css/` y `js/app.js`: la página. `js/ilustraciones.js` tiene los dibujos de cada materia.
+- `DESIGN.md`: las reglas de diseño (colores, letra, formas, textos), para mantener el mismo estilo en lo que se agregue.
+- `fuentes/`: las letras del sitio, con su licencia libre.
 - `js/motor.js`: arma los exámenes y los califica.
 - `js/bancos/*.js`: un banco de preguntas por materia.
 - `pruebas/prueba.js`: pruebas automáticas (`node pruebas/prueba.js 40`). Revisan cada pregunta con varias semillas y comprueban que todos los exámenes sumen 100 puntos, que las respuestas correctas obtengan 100 y que un examen en blanco obtenga 0.
 
-No necesita instalación: basta abrir `index.html` en el navegador.
+No necesita instalación: basta abrir `index.html` en el navegador. Al cambiar un archivo de `css/` o `js/`, sube el número `?v=` en `index.html` para que los navegadores carguen la versión nueva.
