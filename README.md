@@ -53,4 +53,16 @@ Un enlace puede abrir el inicio con la materia y el seguimiento ya escogidos: `?
 - `js/bancos/*.js`: un banco de preguntas por materia.
 - `pruebas/prueba.js`: pruebas automáticas (`node pruebas/prueba.js 40`). Revisan cada pregunta con varias semillas y comprueban que todos los exámenes sumen 100 puntos, que las respuestas correctas obtengan 100 y que un examen en blanco obtenga 0.
 
-No necesita instalación: basta abrir `index.html` en el navegador. Al cambiar un archivo de `css/` o `js/`, sube el número `?v=` en `index.html` para que los navegadores carguen la versión nueva.
+No necesita instalación: basta abrir `index.html` en el navegador. Al cambiar un archivo de `css/` o `js/`, corre `node pruebas/version.js`: renueva el número `?v=` de `index.html` y los navegadores cargan la versión nueva.
+
+## Cómo se desarrolla
+
+Con [Spec Kit](https://github.com/github/spec-kit): primero se escribe qué debe hacer, después cómo, y solo entonces se cambia el código.
+
+| Dónde | Qué hay |
+|---|---|
+| [`.specify/memory/constitution.md`](.specify/memory/constitution.md) | Las reglas que todo cambio respeta |
+| [`specs/001-simuladores-seguimientos/`](specs/001-simuladores-seguimientos/spec.md) | Qué hace el simulador (`spec.md`), cómo está hecho (`plan.md`) y qué se comprobó (`tasks.md`) |
+| `pruebas/` | Al menos una prueba por cada requisito `FR-xxx` |
+
+`npm test` corre todas las pruebas, también en un navegador si Playwright está instalado. Deben pasar antes de subir un cambio a `main`.

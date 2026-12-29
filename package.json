@@ -1,0 +1,9 @@
+{
+  "name": "simuladores-segundo-semestre",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exámenes de práctica de las seis materias de segundo semestre. Se abre con index.html, sin instalar nada.",
+  "scripts": {
+    "test": "node --test \"pruebas/*.test.js\""
+  }
+}
